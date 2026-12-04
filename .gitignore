@@ -1,0 +1,26 @@
+# Apuntes, PDFs de entrada, salidas y artefactos de trabajo por asignatura
+asignaturas/*/input/
+asignaturas/*/work/
+asignaturas/*/output/
+
+# Artefactos de compilación LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.bbl
+*.blg
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db

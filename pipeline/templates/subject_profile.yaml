@@ -1,0 +1,45 @@
+# Plantilla de perfil de asignatura (GITI - ETSII UPM)
+subject:
+  name: "Nombre de la asignatura"
+  code: ""
+  degree: "GITI - ETSII UPM"
+  language: "es"
+
+exam:
+  allowed_formula_sheet: false
+  typical_parts:
+    - "Problemas largos de desarrollo"
+    - "Cuestiones teóricas / test (ajustar según exámenes)"
+
+# Diales de criterio editorial adaptables por asignatura (complementan pipeline/templates/criterio_personal.md)
+editorial_policy:
+  # Opciones: "formal_mathematical" | "operational_with_intuition" | "conceptual_comparative"
+  default_depth: "operational_with_intuition"
+  # Opciones: "all" | "exam_or_key_intuition" | "exam_only" | "results_only"
+  proofs: "exam_or_key_intuition"
+  # Qué hacer con teoría no preguntada en exámenes pero necesaria para entender el núcleo:
+  # "keep_as_infrastructure" | "compact" | "drop"
+  unexamined_foundations: "keep_as_infrastructure"
+  # Qué hacer con contenido técnico enseñado que aún no ha caído en los exámenes disponibles:
+  # "compact_5_to_10_lines" | "keep_full" | "drop"
+  unexamined_frontier: "compact_5_to_10_lines"
+  # Historia, motivación institucional y catálogos comerciales: "drop" | "one_line"
+  history_and_catalogs: "drop"
+  # Ejemplos numéricos: "exam_archetypes_only" | "keep_illustrative"
+  worked_examples: "exam_archetypes_only"
+  # Reglas específicas de esta asignatura (se añaden tras revisar el blueprint o Tema 1)
+  custom_rules:
+    - "Ajustar aquí qué temas/secciones concretas priorizar o recortar en esta asignatura."
+
+latex:
+  extra_packages:
+    - "bm"
+    - "mathtools"
+    - "siunitx"
+    - "booktabs"
+    - "tikz"
+  siunitx_decimal_marker: ","
+
+conventions:
+  # Se bloquean en notation_bible.json tras cruzar exámenes y diapositivas en Fase 2
+  notes: "Especificar aquí convenios conocidos de clase o dejar vacío para deducción automática en Fase 2."

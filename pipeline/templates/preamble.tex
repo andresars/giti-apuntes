@@ -1,0 +1,96 @@
+% Preámbulo estándar GITI (ETSII-UPM) — Variante B: ETH Zürich Technical Minimalist
+% Se incluye mediante \input{../../../pipeline/templates/preamble.tex} tras \documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[a4paper,left=2.0cm,right=2.0cm,top=2.0cm,bottom=2.0cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+% Paleta sobria (ETH Minimalist)
+\definecolor{ETHBlue}{HTML}{1F407A}
+\definecolor{SurfaceBg}{HTML}{F6F8FA}
+\definecolor{InkMuted}{HTML}{525D6A}
+\definecolor{AccentWarn}{HTML}{8C2D19}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ETHBlue,
+  urlcolor=ETHBlue,
+  citecolor=ETHBlue
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% Jerarquía tipográfica: títulos sans-serif limpios, cuerpo serif legible
+\titleformat{\section}{\sffamily\large\bfseries\color{ETHBlue}}{\thesection.}{0.5em}{}[\vspace{3pt}{\color{ETHBlue!30}\hrule height 0.7pt}]
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ETHBlue}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\sffamily\small\bfseries\color{InkMuted}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3.5pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+% Cabecera y pie discretos (el documento maestro define \SubjectTitle si lo desea)
+\providecommand{\SubjectTitle}{GITI $\cdot$ ETSII--UPM}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{InkMuted}\SubjectTitle}
+\fancyhead[R]{\sffamily\footnotesize\color{InkMuted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\footnotesize\color{InkMuted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ETHBlue!20}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% Entorno principal: definiciones, teoremas, ecuaciones clave y recetas de arquetipo
+% Uso: \begin{ethdef}{Título \hfill {\normalfont\footnotesize\color{InkMuted}Hipótesis: ...}} ... \end{ethdef}
+\newtcolorbox{ethdef}[2][]{
+  enhanced,
+  breakable,
+  frame hidden,
+  boxrule=0pt,
+  colback=SurfaceBg,
+  borderline west={1.8pt}{0pt}{ETHBlue},
+  left=9pt, right=9pt, top=6pt, bottom=6pt,
+  sharp corners,
+  before skip=6pt, after skip=6pt,
+  title={\sffamily\small\bfseries\color{ETHBlue}#2},
+  attach title to upper={\par\vspace{2pt}},
+  #1
+}
+
+% Bloque secundario discreto para contenido [COMPACTO] (frontera examinable de baja frecuencia)
+\newtcolorbox{secondarynote}[1][]{
+  enhanced,
+  breakable,
+  frame hidden,
+  boxrule=0pt,
+  colback=white,
+  borderline west={0.9pt}{0pt}{black!25},
+  left=8pt, right=4pt, top=3pt, bottom=3pt,
+  fontupper=\small\color{black!78},
+  before skip=4pt, after skip=4pt,
+  #1
+}
+
+% Etiqueta discreta alineada a la derecha para frecuencia / tipo en títulos
+\newcommand{\examtag}[1]{\hfill{\sffamily\scriptsize\color{InkMuted}[#1]}}
+
+% Nota de trampa / criterio real de examen (cursiva sobria, sin caja)
+\newcommand{\examnote}[2]{\par\noindent{\small\textit{\color{AccentWarn}#1:} #2}\par}
+
+% Intuición física o geométrica breve (1-3 líneas)
+\newcommand{\intuition}[1]{\par\noindent{\small\textbf{\color{InkMuted}Intuición:} #1}\par}

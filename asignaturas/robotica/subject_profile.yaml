@@ -1,0 +1,48 @@
+# Perfil de asignatura: Robótica (GITI - ETSII UPM)
+subject:
+  name: "Robótica"
+  code: "GITI-ETSII-UPM"
+  degree: "Grado en Ingeniería en Tecnologías Industriales (ETSII-UPM)"
+  language: "es"
+
+exam:
+  allowed_formula_sheet: false
+  typical_parts:
+    - "Cinemática directa (DH) e inversa (geométrica / desacoplo cinemático)"
+    - "Cinemática diferencial (Jacobiano geométrico y analítico) y singularidades"
+    - "Dinámica (Lagrange-Euler / Newton-Euler) y generación de trayectorias"
+    - "Cuestiones teóricas cortas o de criterio físico/matemático"
+
+editorial_policy:
+  default_depth: "operational_with_intuition"
+  proofs: "exam_or_key_intuition"
+  unexamined_foundations: "keep_as_infrastructure"
+  unexamined_frontier: "compact_5_to_10_lines"
+  history_and_catalogs: "drop"
+  worked_examples: "exam_archetypes_only"
+  custom_rules:
+    - "Descartar historia de la robótica industrial y catálogos comerciales de robots (ABB/KUKA/Fanuc)."
+    - "Compactar clasificaciones morfológicas y actuadores/sensores en tablas comparativas de alta densidad salvo que los exámenes pregunten teoría específica sobre ellos."
+    - "Mantener como [NÚCLEO] o [INFRAESTRUCTURA] todas las reglas de asignación de ejes DH, ambigüedades (ejes paralelos/coincidentes), desacoplo cinemático, construcción del Jacobiano y significado físico/matemático de singularidades."
+    - "En dinámica (Lagrange-Euler / Newton-Euler) y control articular, explicitar siempre los convenios de signos y los términos físicos (inercia, Coriolis/centrífuga, gravedad)."
+
+latex:
+  extra_packages:
+    - "bm"
+    - "mathtools"
+    - "siunitx"
+    - "booktabs"
+    - "tikz"
+    - "array"
+  siunitx_decimal_marker: ","
+
+conventions:
+  # CRÍTICO en Robótica ETSII: verificar en Fase 2 sobre los exámenes oficiales y diapos del profesor
+  # si la cátedra usa Denavit-Hartenberg ESTÁNDAR (Spong-Barrientos) o MODIFICADO (Craig),
+  # el orden exacto de los 4 parámetros (theta, d, a, alpha) y la notación de transformación (^0T_n vs T_0n).
+  critical_checks_phase2:
+    - "Denavit-Hartenberg estándar vs modificado (Craig)"
+    - "Notación de matrices homogéneas y rotación (^{i-1}A_i, {}^0T_n, R_z/T_z)"
+    - "Criterio de desacoplo cinemático (muñeca esférica) y rango de atan2"
+    - "Construcción del Jacobiano geométrico (articulaciones R vs P) y singularidades"
+    - "Convenio de signos de gravedad y pares generalizados en Lagrange-Euler"

@@ -1,0 +1,109 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[a4paper,left=2.0cm,right=2.0cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\definecolor{ETHBlue}{HTML}{1F407A}
+\definecolor{SurfaceBg}{HTML}{F6F8FA}
+\definecolor{InkMuted}{HTML}{525D6A}
+\definecolor{AccentWarn}{HTML}{8C2D19}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\titleformat{\section}{\sffamily\large\bfseries\color{ETHBlue}}{}{0pt}{}[\vspace{3pt}{\color{ETHBlue!30}\hrule height 0.7pt}]
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ETHBlue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{4pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\newtcolorbox{ethdef}[2][]{
+  enhanced,
+  frame hidden,
+  boxrule=0pt,
+  colback=SurfaceBg,
+  borderline west={1.8pt}{0pt}{ETHBlue},
+  left=9pt, right=9pt, top=6pt, bottom=6pt,
+  sharp corners,
+  before skip=5pt, after skip=5pt,
+  title={\sffamily\small\bfseries\color{ETHBlue}#2},
+  attach title to upper={\par\vspace{2pt}},
+  #1
+}
+
+\newcommand{\examtag}[1]{\hfill{\sffamily\scriptsize\color{InkMuted}[#1]}}
+
+\begin{document}
+
+{\sffamily\footnotesize\color{InkMuted} GITI $\cdot$ ETSII--UPM $\cdot$ ROBÓTICA} \hfill {\sffamily\footnotesize\color{ETHBlue}\textbf{Variante B $\cdot$ ETH Minimalist}}
+\vspace{-4pt}
+\section*{Cinemática Directa (DH Estándar) y Singularidades}
+
+\subsection*{1. Convenio de Denavit--Hartenberg (DH) Estándar \examtag{Frecuencia alta $\cdot$ Desarrollo}}
+Dado un manipulador serie de $n$ grados de libertad, se asigna el eje $z_{i-1}$ a lo largo del eje de movimiento de la articulación $i$ y el eje $x_i$ siguiendo la normal común desde $z_{i-1}$ hacia $z_i$ (si se cortan, $x_i = z_{i-1} \times z_i$). La intuición clave es que cuatro parámetros bastan frente a los seis de una transformación rígida general por las restricciones de coplanaridad y ortogonalidad entre ejes consecutivos.
+
+\begin{ethdef}{Transformación homogénea elemental ${}^{i-1}\mathbf{A}_i$ \hfill {\normalfont\footnotesize\color{InkMuted}Hipótesis: eslabón rígido, par R o P de 1 gdl}}
+\[
+{}^{i-1}\mathbf{A}_i = \mathbf{R}_z(\theta_i)\,\mathbf{T}_z(d_i)\,\mathbf{T}_x(a_i)\,\mathbf{R}_x(\alpha_i)
+= \begin{bmatrix}
+c\theta_i & -s\theta_i c\alpha_i & s\theta_i s\alpha_i & a_i c\theta_i \\
+s\theta_i & c\theta_i c\alpha_i & -c\theta_i s\alpha_i & a_i s\theta_i \\
+0 & s\alpha_i & c\alpha_i & d_i \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+\]
+donde $c\theta_i \equiv \cos\theta_i$, $s\theta_i \equiv \sin\theta_i$, y la cinemática directa total resulta ${}^0\mathbf{T}_n(\bm{q}) = {}^{0}\mathbf{A}_1 {}^{1}\mathbf{A}_2 \cdots {}^{n-1}\mathbf{A}_n$.
+\end{ethdef}
+
+\begin{center}
+\small
+\begin{tabular}{@{}cp{5.8cm}ll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Definición geométrica} & \textbf{Eje de referencia} & \textbf{Tipo de variable} \\
+\midrule
+$\theta_i$ & Ángulo desde $x_{i-1}$ hasta $x_i$ & Alrededor de $z_{i-1}$ & Variable si art. \textbf{R} \\
+$d_i$      & Distancia de $O_{i-1}$ a $x_i \cap z_{i-1}$ & A lo largo de $z_{i-1}$ & Variable si art. \textbf{P} \\
+$a_i$      & Distancia $z_{i-1}$–$z_i$ (normal común) & A lo largo de $x_i$ & Constante ($\ge 0$) \\
+$\alpha_i$ & Ángulo desde $z_{i-1}$ hasta $z_i$ & Alrededor de $x_i$ & Constante \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\small\textit{\color{AccentWarn}Nota de criterio (ETSII):} El orden $\mathbf{R}_z \mathbf{T}_z \mathbf{T}_x \mathbf{R}_x$ corresponde al DH estándar (post-multiplicación respecto a ejes móviles). No confundir con el DH modificado de Craig ($\mathbf{R}_x \mathbf{T}_x \mathbf{R}_z \mathbf{T}_z$). Si $z_{i-1} \parallel z_i$, elige $O_i$ para anular $d_i$.}
+
+\subsection*{2. Jacobiano Geométrico y Criterio de Singularidades \examtag{Frecuencia alta $\cdot$ Trampa habitual}}
+El Jacobiano geométrico $\mathbf{J}(\bm{q}) \in \mathbb{R}^{6 \times n}$ mapea velocidades articulares $\dot{\bm{q}}$ al vector de velocidades del extremo $\bm{\xi} = [\bm{v}_n^\mathsf{T}, \bm{\omega}_n^\mathsf{T}]^\mathsf{T}$ expresado en la base $\{0\}$, mediante $\bm{\xi} = \mathbf{J}(\bm{q})\,\dot{\bm{q}}$.
+
+\begin{ethdef}{Construcción por columnas del Jacobiano geométrico $\mathbf{J} = [\mathbf{J}_1 \;\cdots\; \mathbf{J}_n]$ \hfill {\normalfont\footnotesize\color{InkMuted}Expresado en $\{0\}$}}
+\[
+\mathbf{J}_i =
+\begin{bmatrix}
+\bm{z}_{i-1} \times (\bm{p}_n - \bm{p}_{i-1}) \\
+\bm{z}_{i-1}
+\end{bmatrix} \text{ (articulación R)}, \qquad
+\mathbf{J}_i =
+\begin{bmatrix}
+\bm{z}_{i-1} \\
+\bm{0}
+\end{bmatrix} \text{ (articulación P)}
+\]
+siendo $\bm{z}_{i-1}$ el vector director del eje $z_{i-1}$ y $\bm{p}_{i-1}$ el vector posición de $O_{i-1}$ (columnas $3.\text{ª}$ y $4.\text{ª}$ de ${}^0\mathbf{T}_{i-1}$).
+\end{ethdef}
+
+\noindent\textbf{Criterio de singularidad ($\operatorname{rango}\mathbf{J} < \min(6,n)$).} En manipuladores cuadrados ($n=6$, o subproblemas de $n=2,3$ grados en el plano/espacio), las singularidades vienen dadas por $\det(\mathbf{J}(\bm{q})) = 0$. Físicamente suponen la pérdida instantánea de al menos un grado de libertad cartesiano: existen direcciones en las que el extremo no puede moverse y velocidades finitas del efector requieren $\dot{\bm{q}} \to \infty$. En robots de $6$ gdl con muñeca esférica, referir $\mathbf{J}$ al centro de la muñeca $O_w$ desacopla la matriz en bloques triangulares: $\det\mathbf{J} = \det\mathbf{J}_{11}\det\mathbf{J}_{22}$.
+
+\noindent{\small\textit{\color{AccentWarn}Trampa habitual:} En articulaciones prismáticas, la velocidad angular aportada al extremo es nula ($\bm{0}$) y la componente lineal es simplemente $\bm{z}_{i-1}$, sin producto vectorial.}
+
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\usepackage{booktabs,array,colortbl}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\definecolor{BrandTeal}{HTML}{144552}
+\definecolor{ZoneTint}{HTML}{F3F6F8}
+\definecolor{TrapAmber}{HTML}{8A3B12}
+\definecolor{TrapTint}{HTML}{FBF6F3}
+\definecolor{RuleGray}{HTML}{D0D7DE}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\titleformat{\section}{\large\bfseries\color{BrandTeal}}{}{0pt}{}[\vspace{2pt}{\color{BrandTeal}\hrule height 1pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{BrandTeal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2.5pt}
+
+\newtcolorbox{formzone}[1][]{
+  enhanced,
+  frame hidden,
+  boxrule=0pt,
+  colback=ZoneTint,
+  borderline north={1pt}{0pt}{BrandTeal!70},
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  sharp corners,
+  before skip=3.5pt, after skip=3.5pt,
+  #1
+}
+
+\newtcolorbox{criteriazon}[1][]{
+  enhanced,
+  frame hidden,
+  boxrule=0pt,
+  colback=TrapTint,
+  borderline north={0.9pt}{0pt}{TrapAmber!75},
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  sharp corners,
+  before skip=3.5pt, after skip=3.5pt,
+  #1
+}
+
+\begin{document}
+
+{\small\textbf{\color{BrandTeal}GITI $\cdot$ ETSII--UPM $\cdot$ ROBÓTICA}} \hfill {\footnotesize\color{black!65}Variante C $\cdot$ Modern High-Density}
+\vspace{-4pt}
+\section*{Cinemática Directa (DH Estándar) y Singularidades}
+
+\subsection*{1. Convenio de Denavit--Hartenberg (DH) Estándar}
+Las restricciones de coplanaridad y ortogonalidad entre $z_{i-1}$ (eje de la articulación $i$) y $x_i$ (normal común de $z_{i-1}$ a $z_i$, o $x_i = z_{i-1} \times z_i$ si se cortan) reducen de 6 a 4 los parámetros necesarios entre eslabones rígidos consecutivos.
+
+\begin{formzone}
+\textbf{\small\color{BrandTeal}Formulación matricial ${}^{i-1}\mathbf{A}_i$} \hfill {\footnotesize\color{black!65}Hipótesis: eslabón rígido, par 1-gdl (R o P)}
+\vspace{-2pt}
+\[
+{}^{i-1}\mathbf{A}_i = \mathbf{R}_z(\theta_i)\,\mathbf{T}_z(d_i)\,\mathbf{T}_x(a_i)\,\mathbf{R}_x(\alpha_i)
+= \begin{bmatrix}
+c\theta_i & -s\theta_i c\alpha_i & s\theta_i s\alpha_i & a_i c\theta_i \\
+s\theta_i & c\theta_i c\alpha_i & -c\theta_i s\alpha_i & a_i s\theta_i \\
+0 & s\alpha_i & c\alpha_i & d_i \\
+0 & 0 & 0 & 1
+\end{bmatrix},
+\qquad {}^0\mathbf{T}_n(\bm{q}) = \prod_{i=1}^{n} {}^{i-1}\mathbf{A}_i
+\]
+\end{formzone}
+
+\vspace{1pt}
+\noindent\begin{minipage}[t]{0.62\textwidth}
+\small
+\begin{tabular}[t]{@{}cll@{}}
+\toprule
+\rowcolor{ZoneTint} \textbf{Parám.} & \textbf{Definición (eje de medida)} & \textbf{Variable} \\
+\midrule
+$\theta_i$ & Ángulo $x_{i-1} \to x_i$ (alrededor de $z_{i-1}$) & Art. \textbf{R} \\
+$d_i$      & Dist. $O_{i-1}$ a $x_i \cap z_{i-1}$ (sobre $z_{i-1}$) & Art. \textbf{P} \\
+$a_i$      & Dist. normal común $z_{i-1}$ a $z_i$ (sobre $x_i$) & Cte. ($\ge 0$) \\
+$\alpha_i$ & Ángulo $z_{i-1} \to z_i$ (alrededor de $x_i$) & Cte. \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}
+\small\raggedright
+\textbf{\color{BrandTeal}Algoritmo rápido de ejes:}
+\begin{enumerate}[leftmargin=12pt,itemsep=1pt,topsep=2pt]
+  \item Fija $z_0,\dots,z_{n-1}$ en los ejes articulares.
+  \item Traza $x_i \perp z_{i-1}, z_i$ (si son paralelos, elige $O_i$ con $d_i=0$).
+  \item Completa $y_i = z_i \times x_i$ (regla mano derecha).
+  \item Lee $(\theta_i, d_i, a_i, \alpha_i)$ y multiplica ${}^0\mathbf{A}_1 \cdots {}^{n-1}\mathbf{A}_n$.
+\end{enumerate}
+\end{minipage}
+
+\subsection*{2. Jacobiano Geométrico y Criterio de Singularidades}
+Relaciona velocidades articulares con la velocidad lineal y angular del extremo en $\{0\}$: $\begin{bmatrix}\bm{v}_n \\ \bm{\omega}_n\end{bmatrix} = \mathbf{J}(\bm{q})\,\dot{\bm{q}}$, con $\mathbf{J} \in \mathbb{R}^{6\times n}$.
+
+\begin{formzone}
+\textbf{\small\color{BrandTeal}Columnas del Jacobiano geométrico $\mathbf{J} = [\mathbf{J}_1 \;\cdots\; \mathbf{J}_n]$} \hfill {\footnotesize\color{black!65}$\bm{z}_{i-1}, \bm{p}_{i-1}$ de ${}^0\mathbf{T}_{i-1}$}
+\vspace{-2pt}
+\[
+\mathbf{J}_i =
+\begin{bmatrix}
+\bm{z}_{i-1} \times (\bm{p}_n - \bm{p}_{i-1}) \\
+\bm{z}_{i-1}
+\end{bmatrix} \;\;(\text{art. R}),
+\qquad\qquad
+\mathbf{J}_i =
+\begin{bmatrix}
+\bm{z}_{i-1} \\
+\bm{0}
+\end{bmatrix} \;\;(\text{art. P})
+\]
+\end{formzone}
+
+\begin{criteriazon}
+\small
+\textbf{\color{TrapAmber}Criterio de singularidad y trampas de examen (ETSII):}
+\begin{itemize}[leftmargin=12pt,itemsep=1pt,topsep=2pt]
+  \item \textbf{Condición:} $\operatorname{rango}\mathbf{J}(\bm{q}) < \min(6,n)$; si $\mathbf{J}$ es cuadrada ($n=6$ o subespacio), equivale a $\det(\mathbf{J}(\bm{q})) = 0$. Implica pérdida instantánea de gdl cartesianos y $\dot{\bm{q}} \to \infty$ ante velocidades cartesianas en la dirección degenerada.
+  \item \textbf{Desacoplo (muñeca esférica):} refiriendo $\mathbf{J}$ al centro de muñeca $O_w$, $\mathbf{J}$ queda triangular por bloques y $\det\mathbf{J} = \det\mathbf{J}_{11}\det\mathbf{J}_{22}$.
+  \item \textbf{Errores frecuentes:} (1) En art. \textbf{P}, la parte angular es $\bm{0}$ y no hay producto vectorial; (2) No mezclar DH estándar ($\mathbf{R}_z\mathbf{T}_z\mathbf{T}_x\mathbf{R}_x$) con DH modificado de Craig ($\mathbf{R}_x\mathbf{T}_x\mathbf{R}_z\mathbf{T}_z$).
+\end{itemize}
+\end{criteriazon}
+
+\end{document}

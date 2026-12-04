@@ -1,0 +1,110 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{newpxtext,newpxmath}
+\usepackage[a4paper,left=1.8cm,right=5.6cm,top=1.8cm,bottom=1.8cm,marginparwidth=4.2cm,marginparsep=0.55cm]{geometry}
+\usepackage{amsmath,mathtools,bm}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{marginnote}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\definecolor{SlateNavy}{HTML}{1B365D}
+\definecolor{Terracotta}{HTML}{9E3B24}
+\definecolor{MutedGray}{HTML}{5A6572}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\titleformat{\section}{\large\bfseries\color{SlateNavy}}{}{0pt}{}[\vspace{2pt}{\color{SlateNavy!35}\hrule height 0.6pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateNavy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{6pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+\newcommand{\sidenote}[1]{\marginnote{\footnotesize\raggedright\color{MutedGray}#1}}
+\newcommand{\examnote}[1]{\marginnote{\footnotesize\raggedright\color{Terracotta}\textbf{Criterio examen:} #1}}
+
+\newtcolorbox{corerule}{
+  enhanced,
+  frame hidden,
+  boxrule=0pt,
+  colback=white,
+  borderline west={1.8pt}{0pt}{SlateNavy},
+  left=8pt, right=2pt, top=2pt, bottom=2pt,
+  sharp corners,
+  before skip=4pt, after skip=4pt
+}
+
+\begin{document}
+
+{\small\color{MutedGray}\textsc{GITI $\cdot$ ETSII--UPM $\cdot$ Robótica}} \hfill {\footnotesize\color{Terracotta}\textsc{Variante A $\cdot$ Tufte Sidenotes}}
+\vspace{-4pt}
+\section*{Cinemática Directa (DH Estándar) y Singularidades}
+
+\subsection*{1. Convenio de Denavit--Hartenberg (DH) Estándar}
+\sidenote{\textbf{Intuición:} 4 parámetros bastan en lugar de 6 porque los ejes $z_i$ y $x_i$ se eligen coplanares y perpendiculares entre sí.}
+Para describir la transformación entre dos eslabones consecutivos $\{i-1\}$ e $\{i\}$, el eje $z_{i-1}$ se sitúa sobre el eje de movimiento de la articulación $i$ y $x_i$ se toma a lo largo de la normal común desde $z_{i-1}$ hacia $z_i$ (con $x_i = z_{i-1} \times z_i$ si se cortan).
+
+\begin{corerule}
+\textbf{Matriz de transformación homogénea ${}^{i-1}\mathbf{A}_i$} \hfill {\footnotesize\color{MutedGray}\textit{Hipótesis: eslabón rígido, par 1-gdl (R o P)}}
+\[
+{}^{i-1}\mathbf{A}_i = \mathbf{R}_z(\theta_i)\,\mathbf{T}_z(d_i)\,\mathbf{T}_x(a_i)\,\mathbf{R}_x(\alpha_i)
+= \begin{bmatrix}
+c\theta_i & -s\theta_i c\alpha_i & s\theta_i s\alpha_i & a_i c\theta_i \\
+s\theta_i & c\theta_i c\alpha_i & -c\theta_i s\alpha_i & a_i s\theta_i \\
+0 & s\alpha_i & c\alpha_i & d_i \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+\]
+donde $c\theta_i \equiv \cos\theta_i$, $s\theta_i \equiv \sin\theta_i$, y ${}^0\mathbf{T}_n(\bm{q}) = {}^{0}\mathbf{A}_1 {}^{1}\mathbf{A}_2 \cdots {}^{n-1}\mathbf{A}_n$.
+\end{corerule}
+\examnote{El orden de producto es $\mathbf{R}_z \mathbf{T}_z \mathbf{T}_x \mathbf{R}_x$ respecto al sistema móvil; invertir $\mathbf{T}_x$ y $\mathbf{R}_x$ cambia a DH modificado (Craig).}
+
+\vspace{2pt}
+\begin{center}
+\small
+\begin{tabular}{@{}cp{3.5cm}p{2.9cm}l@{}}
+\toprule
+\textbf{Parám.} & \textbf{Definición geométrica} & \textbf{Eje de medida} & \textbf{Variable} \\
+\midrule
+$\theta_i$ & Ángulo de $x_{i-1}$ a $x_i$ & Alrededor de $z_{i-1}$ & Art. \textbf{R} \\
+$d_i$      & Dist. $O_{i-1}$ a $x_i \cap z_{i-1}$ & A lo largo de $z_{i-1}$ & Art. \textbf{P} \\
+$a_i$      & Dist. $z_{i-1}$ a $z_i$ (normal común) & A lo largo de $x_i$ & Cte. ($\ge 0$) \\
+$\alpha_i$ & Ángulo de $z_{i-1}$ a $z_i$ & Alrededor de $x_i$ & Cte. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sidenote{\textbf{Asignación de ejes:} Si $z_{i-1}$ y $z_i$ son paralelos, existen $\infty$ normales comunes; elige $O_i$ para anular $d_i$.}
+
+\subsection*{2. Jacobiano Geométrico y Criterio de Singularidades}
+El Jacobiano geométrico $\mathbf{J}(\bm{q}) \in \mathbb{R}^{6 \times n}$ relaciona velocidades articulares $\dot{\bm{q}}$ con la velocidad lineal $\bm{v}_n$ y angular $\bm{\omega}_n$ del efector final en la base $\{0\}$: $\begin{bmatrix}\bm{v}_n \\ \bm{\omega}_n\end{bmatrix} = \mathbf{J}(\bm{q})\,\dot{\bm{q}}$.
+\begin{corerule}
+\textbf{Construcción por columnas ($\mathbf{J} = [\mathbf{J}_1 \;\cdots\; \mathbf{J}_n]$)} \hfill {\footnotesize\color{MutedGray}\textit{Sistema base $\{0\}$}}
+\[
+\mathbf{J}_i =
+\begin{bmatrix}
+\bm{z}_{i-1} \times (\bm{p}_n - \bm{p}_{i-1}) \\
+\bm{z}_{i-1}
+\end{bmatrix} \text{ (art. R)}, \qquad
+\mathbf{J}_i =
+\begin{bmatrix}
+\bm{z}_{i-1} \\
+\bm{0}
+\end{bmatrix} \text{ (art. P)}
+\]
+donde $\bm{z}_{i-1}$ y $\bm{p}_{i-1}$ son la $3.\text{ª}$ y $4.\text{ª}$ columna (parte $3\times 1$) de ${}^0\mathbf{T}_{i-1}(\bm{q})$.
+\end{corerule}
+\examnote{Trampa ETSII: en una articulación \textbf{prismática} la parte angular es $\bm{0}$ y la lineal es $\bm{z}_{i-1}$ (NO lleva producto vectorial).}
+
+\paragraph{Singularidades ($\operatorname{rango}\mathbf{J} < \min(6,n)$).}
+Para un manipulador no redundante cuadrado ($n=6$, o $n=2,3$ en subespacio de posición), las configuraciones singulares satisfacen $\det(\mathbf{J}(\bm{q})) = 0$. En ellas el robot pierde al menos 1 grado de libertad instantáneo en el espacio cartesiano y aparecen velocidades articulares $\dot{\bm{q}} \to \infty$ para mantener $\bm{v}$ finita (o pares finitos que generan fuerzas $\to \infty$).
+\sidenote{\textbf{Desacoplo:} Con muñeca esférica ($n=6$), $\mathbf{J}$ es triangular por bloques si se refiere al centro de muñeca $O_w$: $\det\mathbf{J} = \det\mathbf{J}_{11}\det\mathbf{J}_{22}$.}
+
+\end{document}
